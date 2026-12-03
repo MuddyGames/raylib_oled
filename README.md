@@ -175,6 +175,7 @@ rectangles usually looks as good and costs less.
 
 Problems hit while getting the working setup going:
 
+- **Squiggles showing (cannot find src):** Press Ctrl+Shift+P and run C/C++: Select a Configuration...
 - **OLED not found (i2cdetect shows `UU` everywhere):** the OLED had no power. The breadboard's + and − rails are split in the middle, and the OLED was on the other half from the ESP32's 3V3 and GND. Bridge the rails, or keep both on the same half.
 - **OLED found only with SDA and SCL swapped:** the data wires were crossed at the OLED end. Go by the labels printed on the OLED, not the pin order: batches differ.
 - **"Unable to verify flash chip connection" after "Changing baud rate to 460800":** the board connects but can't keep up at the faster speed. Flash at 115200, the Makefile's default.
