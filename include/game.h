@@ -1,5 +1,4 @@
-// The game: everything it knows, and the five things it does each run
-//
+// Game.h
 //   GameInit
 //   GameInput
 //   GameUpdate

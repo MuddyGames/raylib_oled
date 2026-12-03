@@ -3,6 +3,7 @@
 idf_component_register(
     SRCS
         "../src/main.c"
+        "../src/game.c"
         "../src/esp32/main.c"
         "../src/esp32/oled.c"
         "../src/esp32/input.c"
