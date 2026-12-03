@@ -14,7 +14,7 @@
 #include "oled.h"
 #include "platform.h"
 
-int main(void); // game.c
+int main(void); // main.c
 
 static void raylib_task(void *arg)
 {

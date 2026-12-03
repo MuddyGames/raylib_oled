@@ -4,7 +4,7 @@ Real raylib on the LAFVIN ESP32 kit: Espressif's `espressif/raylib` component
 (raylib's CPU software renderer) drawing to the 0.96" SSD1306 OLED, with four
 push buttons as raylib keys.
 
-`src/game.c` is a plain raylib game. The same file builds for the desktop
+`src/main.c is a plain raylib game. The same file builds for the desktop
 (keyboard, a scaled-up window, gdb) and for the ESP32.
 
 ## Working setup
@@ -130,7 +130,7 @@ Open the `raylib_oled` folder (not the parent).
 
 ## Debugging
 
-- **Game logic:** debug on the desktop (F5). It's the same `game.c`.
+- **Game logic:** debug on the desktop (F5).
 - **On the board:** `printf()` shows up in `make monitor`. If the ESP32 crashes, the monitor prints the backtrace with file names and line numbers.
 - **Stepping through code on the board** needs a JTAG adapter such as an ESP-Prog, wired to GPIO 12 to 15. On this breadboard most of those pins are out of reach, and for a game the desktop route is easier anyway.
 

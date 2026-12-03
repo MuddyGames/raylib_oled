@@ -165,7 +165,7 @@ if ((DESKTOP)); then
 fi
 
 # ------------------------------------------------------------------ 7. test build
-if ((BUILD)) && [[ -f $PROJECT_DIR/src/game.c ]]; then
+if ((BUILD)) && [[ -f $PROJECT_DIR/src/main.c ]]; then
 	cd "$PROJECT_DIR"
 	if ((DESKTOP)); then
 		step "Test build: desktop"

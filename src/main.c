@@ -52,8 +52,7 @@ int main(void)
 		DrawText(TextFormat("SCORE %d", score), 2, 1, 10, WHITE);
 		DrawLine(0, HUD_HEIGHT, SCREEN_WIDTH, HUD_HEIGHT, WHITE);
 		DrawRectangleRec(player, WHITE);     // the player: solid
-		DrawRectangleRec(coin, GOLD);        // the coin: solid
-		// DrawRectangleLinesEx(coin, 1, GOLD); // the coin: outline only
+		DrawRectangleLinesEx(coin, 1, WHITE); // the coin: outline only
 		EndDrawing();
 	}
 

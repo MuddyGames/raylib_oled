@@ -2,7 +2,7 @@
 # it builds the shared game in src/ plus the ESP32 platform files.
 idf_component_register(
     SRCS
-        "../src/game.c"
+        "../src/main.c"
         "../src/esp32/main.c"
         "../src/esp32/oled.c"
         "../src/esp32/input.c"
