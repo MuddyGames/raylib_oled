@@ -15,7 +15,8 @@
 			"externalConsole": false,
 			"setupCommands": [
 				{ "description": "Pretty-print structs", "text": "-enable-pretty-printing", "ignoreFailures": true }
-			]
+			],
+			"logging": { "moduleLoad": false, "programOutput": true }
 		}
 	]
 }
