@@ -1,6 +1,6 @@
 # raylib_oled
 
-Real raylib on the [LAFVIN ESP32 kit](https://lafvintech.com/products/lafvin-basic-starter-kit-for-esp32-s3-wroom-for-arduino-ide-programming-learning-kit-with-tutorial): Espressif's `espressif/raylib` component
+Real raylib on the [LAFVIN ESP32 kit](https://lafvintech.com/products/lafvin-basic-starter-kit-for-esp32-s3-wroom-for-arduino-ide-programming-learning-kit-with-tutorial): [Espressif's `espressif/raylib` component](https://components.espressif.com/components/espressif/raylib)
 (raylib's CPU software renderer) drawing to the 0.96" SSD1306 OLED, with four
 push buttons as raylib keys.
 
