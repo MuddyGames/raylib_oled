@@ -48,6 +48,7 @@ int main(void)
 
 		BeginDrawing();
 		ClearBackground(BLACK);
+		DrawText(TextFormat("FPS: %d", GetFPS()), 85, 1, 10, WHITE);
 		DrawText(TextFormat("SCORE %d", score), 2, 1, 10, WHITE);
 		DrawLine(0, HUD_HEIGHT, SCREEN_WIDTH, HUD_HEIGHT, WHITE);
 		DrawRectangleRec(player, WHITE);     // the player: solid
