@@ -38,10 +38,10 @@ void GameInput(GameData *game)
 	game->input.right = IsKeyDown(KEY_RIGHT) || IsKeyDown(KEY_D);
 }
 
-void GameUpdate(GameData *game, float dt)
+void GameUpdate(GameData *game, float deltaTime)
 {
 	Rectangle *player = &game->player;
-	const float step = game->speed * dt; // the same speed whatever the frame rate
+	const float step = game->speed * deltaTime; // the same speed whatever the frame rate
 
 	// Move
 	if (game->input.right) player->x += step;

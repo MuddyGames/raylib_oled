@@ -26,7 +26,7 @@ typedef struct {
 
 void GameInit(GameData *game);
 void GameInput(GameData *game);
-void GameUpdate(GameData *game, float dt);
+void GameUpdate(GameData *game, float deltaTime);
 void GameDraw(const GameData *game);
 void GameQuit(GameData *game);
 
