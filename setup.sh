@@ -8,11 +8,13 @@
 #
 # Both give ESP-IDF v5.5.6 for the ESP32 (LAFVIN kit) and the ESP32-S3
 # (Waveshare boards), a 'get_idf' command, and access to the USB serial port.
-# Then it builds raylib_oled once to prove it all works.
+# It also builds the desktop raylib into ~/raylib/src (for 'make run' and
+# debugging), then builds raylib_oled both ways to prove it all works.
 #
 # Usage (from the raylib_oled folder, as yourself, not with sudo):
 #   ./setup.sh               install and test-build
 #   ./setup.sh --no-build    install only
+#   ./setup.sh --no-desktop  skip the desktop raylib
 #   ./setup.sh --git         Debian-based too: use the GitHub clone, not EIM
 #
 # Settings you can override:
@@ -23,13 +25,16 @@ set -euo pipefail
 IDF_VER="${IDF_VER:-v5.5.6}"
 TARGETS="${TARGETS:-esp32,esp32s3}"
 BUILD=1
+DESKTOP=1
 FORCE_GIT=0
+RAYLIB_DIR="$HOME/raylib"
 
 for arg in "$@"; do
 	case "$arg" in
 	--no-build) BUILD=0 ;;
+	--no-desktop) DESKTOP=0 ;;
 	--git) FORCE_GIT=1 ;;
-	-h | --help) sed -n '2,20p' "$0"; exit 0 ;;
+	-h | --help) sed -n '2,22p' "$0"; exit 0 ;;
 	*) echo "Unknown option: $arg (try --help)" >&2; exit 1 ;;
 	esac
 done
@@ -65,10 +70,15 @@ if [[ $DISTRO == debian ]]; then
 	sudo apt-get update
 	sudo apt-get install -y git wget curl unzip flex bison gperf \
 		python3 python3-pip python3-venv cmake ninja-build ccache \
-		libffi-dev libssl-dev dfu-util libusb-1.0-0
+		libffi-dev libssl-dev dfu-util libusb-1.0-0 build-essential gdb
+	((DESKTOP)) && sudo apt-get install -y libasound2-dev libx11-dev libxrandr-dev \
+		libxi-dev libgl1-mesa-dev libglu1-mesa-dev libxcursor-dev libxinerama-dev \
+		libwayland-dev libxkbcommon-dev
 else
 	sudo pacman -S --needed --noconfirm git wget curl unzip flex bison gperf \
-		python python-pip cmake ninja ccache libffi openssl dfu-util libusb
+		python python-pip cmake ninja ccache libffi openssl dfu-util libusb base-devel gdb
+	((DESKTOP)) && sudo pacman -S --needed --noconfirm alsa-lib mesa libx11 libxrandr \
+		libxi libxcursor libxinerama wayland libxkbcommon
 fi
 
 # ------------------------------------------------------------------ 2. disk space
@@ -142,26 +152,39 @@ if [[ $DISTRO == debian ]] && dpkg -s brltty >/dev/null 2>&1; then
 	warn "remove it with: sudo apt remove brltty"
 fi
 
-# ------------------------------------------------------------------ 6. test build
-if ((BUILD)) && [[ -f $PROJECT_DIR/main/game.c ]]; then
-	step "Test build of raylib_oled for the ESP32 (downloads raylib the first time)"
-	# shellcheck disable=SC1090
-	source "$ACTIVATE" >/dev/null
+# ------------------------------------------------------------------ 6. desktop raylib
+# Built from source into ~/raylib/src, where the Makefile looks
+if ((DESKTOP)); then
+	if [[ -f $RAYLIB_DIR/src/libraylib.a ]]; then
+		step "Desktop raylib is already built ($RAYLIB_DIR/src): skipping"
+	else
+		step "Building the desktop raylib into $RAYLIB_DIR"
+		[[ -d $RAYLIB_DIR ]] || git clone --depth 1 https://github.com/raysan5/raylib "$RAYLIB_DIR"
+		make -C "$RAYLIB_DIR/src" PLATFORM=PLATFORM_DESKTOP -j"$(nproc)"
+	fi
+fi
+
+# ------------------------------------------------------------------ 7. test build
+if ((BUILD)) && [[ -f $PROJECT_DIR/src/game.c ]]; then
 	cd "$PROJECT_DIR"
-	[[ -f sdkconfig ]] && grep -q 'CONFIG_IDF_TARGET="esp32"' sdkconfig || idf.py set-target esp32
-	idf.py build
+	if ((DESKTOP)); then
+		step "Test build: desktop"
+		make
+	fi
+	step "Test build: ESP32 (downloads espressif/raylib the first time)"
+	make esp IDF_ACTIVATE="$ACTIVATE"
 fi
 
 # ------------------------------------------------------------------ done
 step "Done"
 cat <<EOF
-Plug in the board and, in a NEW terminal:
+Plug in the board and, in a new terminal:
 
-    get_idf
     cd $PROJECT_DIR
-    idf.py -p /dev/ttyUSB0 -b 115200 flash monitor
+    make run              # the game on the desktop
+    make flash-monitor    # the game on the ESP32 (Ctrl+] leaves the monitor)
 
-Ctrl+] leaves the monitor.
+Or open the folder in VS Code: Ctrl+Shift+B builds, F5 debugs on the desktop.
 EOF
 ((NEED_RELOGIN)) && warn "You were added to the '$SERIAL_GROUP' group: log out and back in before flashing."
 exit 0

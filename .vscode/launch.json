@@ -1,0 +1,21 @@
+{
+	// Debug the game on the desktop: same game.c, real raylib, gdb.
+	// (The LAFVIN ESP32 has no built-in debugger: on the board, use printf and
+	// the monitor, which also decodes crash backtraces into file:line.)
+	"version": "0.2.0",
+	"configurations": [
+		{
+			"name": "Desktop: debug",
+			"type": "cppdbg",
+			"request": "launch",
+			"program": "${workspaceFolder}/build/desktop/debug/raylib_oled",
+			"cwd": "${workspaceFolder}",
+			"MIMode": "gdb",
+			"preLaunchTask": "Desktop: build",
+			"externalConsole": false,
+			"setupCommands": [
+				{ "description": "Pretty-print structs", "text": "-enable-pretty-printing", "ignoreFailures": true }
+			]
+		}
+	]
+}

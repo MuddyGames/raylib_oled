@@ -1,4 +1,4 @@
-// Buttons to raylib keys: see input.h
+// Buttons to raylib keys: see platform.h
 
 #include <stdbool.h>
 #include <stddef.h>
@@ -6,7 +6,7 @@
 #include "driver/gpio.h"
 
 #include "board_config.h"
-#include "input.h"
+#include "platform.h"
 
 // Each button stands for two keys, so arrow-key and WASD games both work
 typedef struct {

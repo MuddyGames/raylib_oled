@@ -7,7 +7,8 @@
 // So draw on BLACK, and tell things apart by shape, not colour.
 
 #include "raylib.h"
-#include "input.h" // after raylib.h: the ESP32's buttons as keys; nothing on the desktop
+#include "platform.h" // after raylib.h: buttons as keys on the ESP32, a bigger window on the desktop
+#include "game.h"     // the game itself, in its own file
 
 #define SCREEN_WIDTH 128
 #define SCREEN_HEIGHT 64
@@ -49,8 +50,8 @@ int main(void)
 		ClearBackground(BLACK);
 		DrawText(TextFormat("SCORE %d", score), 2, 1, 10, WHITE);
 		DrawLine(0, HUD_HEIGHT, SCREEN_WIDTH, HUD_HEIGHT, WHITE);
-		DrawRectangleRec(player, WHITE);          // the player: solid
-		DrawRectangleLinesEx(coin, 1, GOLD);      // the coin: outline only
+		DrawRectangleRec(player, WHITE);     // the player: solid
+		DrawRectangleLinesEx(coin, 1, GOLD); // the coin: outline only
 		EndDrawing();
 	}
 

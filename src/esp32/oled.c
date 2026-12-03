@@ -78,21 +78,21 @@ static inline bool pixel_on(const void *pixels, int index)
 {
 	const uint8_t p = ((const uint8_t *)pixels)[index];
 	const int r = (p >> 5) & 7, g = (p >> 2) & 7, b = p & 3; // RRRGGGBB
-	return r * 43 + g * 84 + b * 37 >= 250;                // out of 1000
+	return r * 43 + g * 84 + b * 37 >= 250;                  // out of 1000
 }
 #elif CONFIG_RAYLIB_FRAMEBUFFER_FORMAT_RGB565
 static inline bool pixel_on(const void *pixels, int index)
 {
 	const uint16_t p = ((const uint16_t *)pixels)[index];
 	const int r = (p >> 11) & 31, g = (p >> 5) & 63, b = p & 31; // RRRRRGGGGGGBBBBB
-	return r * 97 + g * 94 + b * 35 >= 2500;                   // out of ~10000
+	return r * 97 + g * 94 + b * 35 >= 2500;                     // out of ~10000
 }
 #else
 #error "Set Component config > Raylib > framebuffer format to RGB332 or RGB565"
 #endif
 
-void oled_flush(esp_raylib_display_handle_t display, const void *pixels,
-                uint16_t x, uint16_t y, uint16_t w, uint16_t h, void *user_data)
+void oled_flush(esp_raylib_display_handle_t display, const void *pixels, uint16_t x, uint16_t y, uint16_t w,
+                uint16_t h, void *user_data)
 {
 	(void)user_data;
 	uint8_t *screen = s_frame + 1;

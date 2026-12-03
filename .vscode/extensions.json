@@ -1,0 +1,5 @@
+{
+	"recommendations": ["ms-vscode.cpptools"],
+	// The ESP-IDF extension runs its own build and setup; this project uses make instead
+	"unwantedRecommendations": ["espressif.esp-idf-extension"]
+}

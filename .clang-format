@@ -1,0 +1,10 @@
+# Matches the code as written: tabs, braces on their own line for functions only
+BasedOnStyle: LLVM
+UseTab: AlignWithSpaces
+IndentWidth: 4
+TabWidth: 4
+BreakBeforeBraces: Linux
+ColumnLimit: 110
+AllowShortIfStatementsOnASingleLine: WithoutElse
+AlignTrailingComments: true
+SortIncludes: Never        # include order is deliberate (raylib.h before platform.h)

@@ -1,0 +1,21 @@
+dependencies:
+  espressif/raylib:
+    component_hash: c30dd2bf90853f43bf49bd177d9913b78ef7e296bf9d6b91b14f3a4b968b9812
+    dependencies:
+    - name: idf
+      require: private
+      version: '>=5.3'
+    source:
+      registry_url: https://components.espressif.com/
+      type: service
+    version: 6.2.0
+  idf:
+    source:
+      type: idf
+    version: 5.5.6
+direct_dependencies:
+- espressif/raylib
+- idf
+manifest_hash: 35e67fb3cfaafb9bebe575df5033698c17d29522e14e42ca65c670618568423a
+target: esp32
+version: 2.0.0

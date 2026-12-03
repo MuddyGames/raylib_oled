@@ -1,0 +1,69 @@
+{
+	// Every task is a make target: the same commands work in a terminal.
+	// ESP32 tasks load ESP-IDF themselves (see the Makefile), no get_idf needed.
+	// Ctrl+Shift+B runs the default build (desktop). Others: Terminal > Run Task.
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Desktop: build",
+			"type": "shell",
+			"command": "make",
+			"group": { "kind": "build", "isDefault": true },
+			"problemMatcher": ["$gcc"]
+		},
+		{
+			"label": "Desktop: run",
+			"type": "shell",
+			"command": "make run",
+			"problemMatcher": ["$gcc"]
+		},
+		{
+			"label": "Desktop: build release",
+			"type": "shell",
+			"command": "make CONFIG=release",
+			"group": "build",
+			"problemMatcher": ["$gcc"]
+		},
+		{
+			"label": "ESP32: build",
+			"type": "shell",
+			"command": "make esp",
+			"group": "build",
+			// idf.py prints absolute paths; autoDetect copes with both kinds
+			"problemMatcher": { "base": "$gcc", "fileLocation": ["autoDetect", "${workspaceFolder}"] }
+		},
+		{
+			"label": "ESP32: flash and monitor",
+			"type": "shell",
+			"command": "make flash-monitor",
+			"problemMatcher": { "base": "$gcc", "fileLocation": ["autoDetect", "${workspaceFolder}"] },
+			"presentation": { "panel": "dedicated", "focus": true }
+		},
+		{
+			"label": "ESP32: monitor",
+			"type": "shell",
+			"command": "make monitor",
+			"problemMatcher": [],
+			"presentation": { "panel": "dedicated", "focus": true }
+		},
+		{
+			"label": "ESP32: menuconfig",
+			"type": "shell",
+			"command": "make menuconfig",
+			"problemMatcher": [],
+			"presentation": { "panel": "dedicated", "focus": true }
+		},
+		{
+			"label": "ESP32: size",
+			"type": "shell",
+			"command": "make size",
+			"problemMatcher": []
+		},
+		{
+			"label": "Clean all",
+			"type": "shell",
+			"command": "make clean esp-clean",
+			"problemMatcher": []
+		}
+	]
+}

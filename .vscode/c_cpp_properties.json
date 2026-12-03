@@ -1,0 +1,21 @@
+{
+	// Pick the configuration in the status bar (bottom right):
+	//   ESP32    exactly what idf.py compiles: run "ESP32: build" once first
+	//   Desktop  the game against the normal raylib in ~/raylib/src
+	"version": 4,
+	"configurations": [
+		{
+			"name": "ESP32",
+			"compileCommands": "${workspaceFolder}/build/esp32/compile_commands.json",
+			"includePath": ["${workspaceFolder}/include"],
+			"cStandard": "gnu17"
+		},
+		{
+			"name": "Desktop",
+			"includePath": ["${workspaceFolder}/include", "${env:HOME}/raylib/src"],
+			"compilerPath": "/usr/bin/gcc",
+			"cStandard": "c99",
+			"intelliSenseMode": "linux-gcc-x64"
+		}
+	]
+}
