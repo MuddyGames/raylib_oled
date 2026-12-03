@@ -1,38 +1,44 @@
-// Collect the coins
-// raylib game for the 128 x 64 OLED
+// Collect Coins
+// raylib game for 128 x 64 OLED
 //
-// Up, down, left and right buttons move the square
+// Up, down, left and right buttons move Player square
 // (arrow keys or WASD on desktop)
 // Touch a coin to score.
 //
-// The OLED is black and white: anything but very dark colours lights up.
+// OLED is black and white: anything but very dark colours lights up.
 // So draw on BLACK, and tell things apart by shape, not colour.
 
 #include "raylib.h"
 #include "platform.h" // after raylib.h: on the ESP32, IsKeyDown() reads the buttons
 #include "game.h"
 
-void GameInit(Game *game)
+void GameInit(GameData *game)
 {
-	*game = (Game){
-		.player = {10, 34, 8, 8},
-		.coin = {100, 36, 6, 6},
-		.speed = 60.0f, // pixels per second
-		.score = 0,
-	};
+	// Player rectangle
+	game->player.x = 10.0f;
+	game->player.y = 34.0f;
+	game->player.width = 8.0f;
+	game->player.height = 8.0f;
+
+	// Coin rectangle
+	game->coin.x = 100.0f;
+	game->coin.y = 36.0f;
+	game->coin.width = 6.0f;
+	game->coin.height = 6.0f;
+
+	game->speed = 60.0f; // pixels per second
+	game->score = 0;
 }
 
-void GameInput(Game *game)
+void GameInput(GameData *game)
 {
-	game->input = (GameInputState){
-		.up = IsKeyDown(KEY_UP) || IsKeyDown(KEY_W),
-		.down = IsKeyDown(KEY_DOWN) || IsKeyDown(KEY_S),
-		.left = IsKeyDown(KEY_LEFT) || IsKeyDown(KEY_A),
-		.right = IsKeyDown(KEY_RIGHT) || IsKeyDown(KEY_D),
-	};
+	game->input.up = IsKeyDown(KEY_UP) || IsKeyDown(KEY_W);
+	game->input.down = IsKeyDown(KEY_DOWN) || IsKeyDown(KEY_S);
+	game->input.left = IsKeyDown(KEY_LEFT) || IsKeyDown(KEY_A);
+	game->input.right = IsKeyDown(KEY_RIGHT) || IsKeyDown(KEY_D);
 }
 
-void GameUpdate(Game *game, float dt)
+void GameUpdate(GameData *game, float dt)
 {
 	Rectangle *player = &game->player;
 	const float step = game->speed * dt; // the same speed whatever the frame rate
@@ -57,7 +63,7 @@ void GameUpdate(Game *game, float dt)
 	}
 }
 
-void GameDraw(const Game *game)
+void GameDraw(const GameData *game)
 {
 	ClearBackground(BLACK);
 	DrawText(TextFormat("SCORE %d", game->score), 2, 1, 10, WHITE);
@@ -67,7 +73,7 @@ void GameDraw(const Game *game)
 	DrawRectangleLinesEx(game->coin, 1, WHITE); // Coin: outline only
 }
 
-void GameQuit(Game *game)
+void GameQuit(GameData *game)
 {
 	(void)game; // nothing loaded yet: textures and sounds would be unloaded here
 }

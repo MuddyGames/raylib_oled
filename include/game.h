@@ -1,11 +1,5 @@
-// Game.h
-//   GameInit
-//   GameInput
-//   GameUpdate
-//   GameDraw
-//   GameQuit
-
-#pragma once
+#ifndef GAME_H
+#define GAME_H
 
 #include <stdbool.h>
 #include "raylib.h"
@@ -28,10 +22,12 @@ typedef struct {
 	Rectangle coin;
 	float speed;
 	int score;
-} Game;
+} GameData;
 
-void GameInit(Game *game);
-void GameInput(Game *game);
-void GameUpdate(Game *game, float dt);
-void GameDraw(const Game *game);
-void GameQuit(Game *game);
+void GameInit(GameData *game);
+void GameInput(GameData *game);
+void GameUpdate(GameData *game, float dt);
+void GameDraw(const GameData *game);
+void GameQuit(GameData *game);
+
+#endif // GAME_H

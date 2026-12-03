@@ -11,7 +11,7 @@ int main(void)
 	InitWindow(SCREEN_WIDTH, SCREEN_HEIGHT, "LAFVIN ESP32 Game");
 	SetTargetFPS(TARGET_FPS);
 
-	Game game;
+	GameData game;
 	GameInit(&game);
 
 	while (!WindowShouldClose()) {
