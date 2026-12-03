@@ -1,0 +1,9 @@
+# One byte per pixel: 128 x 64 = 8 KB per colour buffer. The OLED only shows
+# on or off, so 8-bit colour is plenty (falls back to RGB565 if unset).
+CONFIG_RAYLIB_FRAMEBUFFER_FORMAT_RGB332=y
+
+# 1 ms ticks so SetTargetFPS() and GetFrameTime() are accurate
+CONFIG_FREERTOS_HZ=1000
+
+# Full speed for the software renderer
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
