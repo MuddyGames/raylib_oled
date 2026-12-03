@@ -1,0 +1,48 @@
+{
+	"folders": [
+		{ "name": "raylib_oled", "path": "." }
+	],
+	"settings": {
+		// Hidden from the Explorer and from Ctrl+P (they're still on disk)
+		"files.exclude": {
+			"build": true,              // desktop and ESP32 builds
+			"managed_components": true, // espressif/raylib, downloaded by the ESP32 build
+			"sdkconfig.old": true,
+			".git": true
+		},
+		// Left out of searches (Ctrl+Shift+F)
+		"search.exclude": {
+			"build": true,
+			"managed_components": true,
+			"dependencies.lock": true,
+			"docs": true
+		},
+		// Not watched for changes: keeps VS Code quick during builds
+		"files.watcherExclude": {
+			"**/build/**": true,
+			"**/managed_components/**": true
+		},
+		// Tuck generated files under the file they come from
+		"explorer.fileNesting.enabled": true,
+		"explorer.fileNesting.expand": false,
+		"explorer.fileNesting.patterns": {
+			"sdkconfig.defaults": "sdkconfig, sdkconfig.old",
+			"CMakeLists.txt": "dependencies.lock",
+			"Makefile": ".clang-format, .gitignore",
+			"README.md": "setup.sh"
+		},
+		"files.associations": { "*.h": "c" },
+		"editor.insertSpaces": false,
+		"editor.tabSize": 4,
+		"C_Cpp.clang_format_style": "file",
+
+		// ESP-IDF builds through make/idf.py: keep CMake Tools out
+		"cmake.configureOnOpen": false,
+		"cmake.automaticReconfigure": false,
+		"C_Cpp.default.configurationProvider": ""
+	},
+	"extensions": {
+		"recommendations": ["ms-vscode.cpptools"],
+		"unwantedRecommendations": ["espressif.esp-idf-extension"]
+	}
+}
