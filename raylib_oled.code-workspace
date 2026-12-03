@@ -1,14 +1,31 @@
 {
 	"folders": [
-		{ "name": "raylib_oled", "path": "." }
+		{
+			"name": "raylib_oled",
+			"path": "."
+		}
 	],
 	"settings": {
-		// Hidden from the Explorer and from Ctrl+P (they're still on disk)
+		// Hidden from the Explorer and from Ctrl+P
 		"files.exclude": {
-			"build": true,              // desktop and ESP32 builds
+			"build": true, // desktop and ESP32 builds
 			"managed_components": true, // espressif/raylib, downloaded by the ESP32 build
 			"sdkconfig.old": true,
-			".git": true
+			".git": true,
+			".vscode": true,
+			".clang-format": true,
+			".gitignore": true,
+			"dependencies.lock": true,
+			"docs": true,
+			"setup.sh": true,
+			"**/board_config.h": true,
+			"**/platform.h": true,
+			"**/oled.h": true,
+			"**/esp32/": true,
+			"raylib_oled.code-workspace": true,
+			"sdkconfig.defaults": true,
+			"**/CMakeLists.txt": true,
+			"**/main": true
 		},
 		// Left out of searches (Ctrl+Shift+F)
 		"search.exclude": {
@@ -31,18 +48,23 @@
 			"Makefile": ".clang-format, .gitignore",
 			"README.md": "setup.sh"
 		},
-		"files.associations": { "*.h": "c" },
+		"files.associations": {
+			"*.h": "c"
+		},
 		"editor.insertSpaces": false,
 		"editor.tabSize": 4,
 		"C_Cpp.clang_format_style": "file",
-
 		// ESP-IDF builds through make/idf.py: keep CMake Tools out
 		"cmake.configureOnOpen": false,
 		"cmake.automaticReconfigure": false,
 		"C_Cpp.default.configurationProvider": ""
 	},
 	"extensions": {
-		"recommendations": ["ms-vscode.cpptools"],
-		"unwantedRecommendations": ["espressif.esp-idf-extension"]
+		"recommendations": [
+			"ms-vscode.cpptools"
+		],
+		"unwantedRecommendations": [
+			"espressif.esp-idf-extension"
+		]
 	}
 }
