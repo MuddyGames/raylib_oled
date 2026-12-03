@@ -1,7 +1,7 @@
 // Collect the coins
 // raylib game for the 128 x 64 OLED
 //
-// Up, down, left and right buttons move the square 
+// Up, down, left and right buttons move the square
 // (arrow keys or WASD on desktop)
 // Touch a coin to score.
 //
@@ -63,8 +63,8 @@ void GameDraw(const Game *game)
 	DrawText(TextFormat("SCORE %d", game->score), 2, 1, 10, WHITE);
 	DrawText(TextFormat("FPS: %d", GetFPS()), 85, 1, 10, WHITE);
 	DrawLine(0, HUD_HEIGHT, SCREEN_WIDTH, HUD_HEIGHT, WHITE);
-	DrawRectangleRec(game->player, WHITE);      // the player: solid
-	DrawRectangleLinesEx(game->coin, 1, WHITE); // the coin: outline only
+	DrawRectangleRec(game->player, WHITE);      // Player: solid
+	DrawRectangleLinesEx(game->coin, 1, WHITE); // Coin: outline only
 }
 
 void GameQuit(Game *game)
