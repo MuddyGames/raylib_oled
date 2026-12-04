@@ -30,6 +30,7 @@ void GameInit(GameData *game)
 	game->score = 0;
 }
 
+// TODO: Command pattern: GameInput() is the command, GameData is the receiver
 void GameInput(GameData *game)
 {
 	game->input.up = IsKeyDown(KEY_UP) || IsKeyDown(KEY_W);
@@ -38,6 +39,7 @@ void GameInput(GameData *game)
 	game->input.right = IsKeyDown(KEY_RIGHT) || IsKeyDown(KEY_D);
 }
 
+// TODO: FSM and GSM patterns
 void GameUpdate(GameData *game, float deltaTime)
 {
 	Rectangle *player = &game->player;
@@ -63,8 +65,14 @@ void GameUpdate(GameData *game, float deltaTime)
 	}
 }
 
+// TODO: Drawing sprites maybe too much for the ESP32, but we could draw a player and coin shape instead of rectangles
+// Avoid drawing text every frame, as it is slow on the ESP32. 
+// Draw text only when the score changes, and draw FPS only every second or so.	
+// Ideally only draw what changes, but that is more complex to implement.
 void GameDraw(const GameData *game)
 {
+	// TODO: Split into proper draw functions for HUD, player, coin, etc.
+	// Mediator Pattern: GameDraw() calls DrawHUD(), DrawPlayer(), DrawCoin(), etc.
 	ClearBackground(BLACK);
 	DrawText(TextFormat("SCORE %d", game->score), 2, 1, 10, WHITE);
 	DrawText(TextFormat("FPS: %d", GetFPS()), 85, 1, 10, WHITE);
@@ -75,5 +83,5 @@ void GameDraw(const GameData *game)
 
 void GameQuit(GameData *game)
 {
-	(void)game; // nothing loaded yet: textures and sounds would be unloaded here
-}
+	// Cleanup code here
+	(void)game;
